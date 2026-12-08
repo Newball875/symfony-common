@@ -61,6 +61,10 @@ class CorsListener extends AbstractListener implements EventSubscriberInterface 
 
 		$req = $event->getRequest();
 		$origin = $req->headers->get("Origin");
+		if(empty($origin)){
+			$this->logInfo("Appel sans origine", [$req->getRequestUri()]);
+			return;
+		}
 		$allowed = $this->isOriginAllowed($origin);
 
 		if($req->getMethod() == "OPTIONS" && $allowed){
