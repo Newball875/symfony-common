@@ -1,15 +1,15 @@
 <?php
 
-namespace Newball\Common\Message\Header;
+namespace Newball\Common\Message\Header\DTO;
 
-use Newball\Common\Message\DomainMessage;
+use Newball\Common\Message\DTOMessage;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * @extends DomainMessage<string>
+ * @extends DTOMessage<string>
  * @method static static message(Request $request)
  */
-readonly class GetAppMessage extends DomainMessage {
+readonly class GetAppMessage extends DTOMessage {
 	protected function __construct(private Request $request){
 		parent::__construct();
 	}

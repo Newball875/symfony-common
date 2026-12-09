@@ -23,7 +23,7 @@ class HeaderService extends AbstractService {
 	}
 
 	#[AsMessageHandler]
-	public function getId(HeaderMessage\GetIdMessage $message): int{
+	public function getId(HeaderMessage\Domain\GetIdMessage $message): int{
 		$request = $message->getRequest();
 		$id = $request->headers->get($this->tokenId);
 		if($id === null){
@@ -33,19 +33,18 @@ class HeaderService extends AbstractService {
 	}
 
 	#[AsMessageHandler]
-	public function isStatusOk(HeaderMessage\GetStatusMessage $message): bool{
-		$request = $message->getRequest();
-		return $request->headers->get($this->tokenId) !== null;
-	}
-
-	#[AsMessageHandler]
-	public function getApp(HeaderMessage\GetAppMessage $message): string{
+	public function getApp(HeaderMessage\DTO\GetAppMessage|HeaderMessage\Domain\GetAppMessage $message): string{
 		$request = $message->getRequest();
 		return $request->headers->get($this->tokenApp) ?? "";
 	}
 
 	#[AsMessageHandler]
-	public function getToken(HeaderMessage\GetTokenMessage $message): ?string{
+	public function getUserAgent(HeaderMessage\DTO\GetUserAgentMessage $message): string{
+		return strtolower($message->getRequest()->headers->get("User-Agent", ""));
+	}
+
+	#[AsMessageHandler]
+	public function getToken(HeaderMessage\Domain\GetTokenMessage $message): ?string{
 		$request = $message->getRequest();
 		return $request->headers->get($this->tokenName) ?? "";
 	}
